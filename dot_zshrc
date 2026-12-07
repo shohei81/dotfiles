@@ -4,9 +4,6 @@
 
 # ~/.zshrc — interactive shell (Homebrew-based, post-nix)
 
-# Kiro CLI pre block
-[[ -f "$HOME/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "$HOME/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
-
 # --- completions & plugins (Homebrew) ---
 fpath=(/opt/homebrew/share/zsh-completions $fpath)
 autoload -Uz compinit && compinit
@@ -90,22 +87,9 @@ UNCERTAIN
   fastfetch --logo none --structure "OS:Shell:Display:TerminalFont:CPU:GPU:Memory:Disk:LocalIp:Battery:Colors"
 fi
 
-# Kiro CLI post block
-[[ -f "$HOME/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "$HOME/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
+# omp: herdr 内では画像プロトコルが自動検出されないため Kitty graphics を強制
+[[ -n "$HERDR_ENV" ]] && export PI_FORCE_IMAGE_PROTOCOL=kitty
 
 
 # Kiro CLI post block. Keep at the bottom of this file.
 [[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
-
-# Hermes Agent command
-case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
-
-# omp: herdr 内では画像プロトコルが自動検出されないため Kitty graphics を強制
-[[ -n "$HERDR_ENV" ]] && export PI_FORCE_IMAGE_PROTOCOL=kitty
-
-# Go でインストールしたツール (gopls など)
-case ":$PATH:" in *":$HOME/go/bin:"*) ;; *) export PATH="$HOME/go/bin:$PATH" ;; esac
-
-
-# Added by Antigravity CLI installer
-export PATH="/Users/shohei/.local/bin:$PATH"
