@@ -1,3 +1,7 @@
+
+# Kiro CLI pre block. Keep at the top of this file.
+[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.pre.zsh"
+
 # ~/.zshrc — interactive shell (Homebrew-based, post-nix)
 
 # Kiro CLI pre block
@@ -14,6 +18,10 @@ HISTSIZE=10000
 SAVEHIST=10000
 HISTFILE="$HOME/.zsh_history"
 setopt SHARE_HISTORY HIST_IGNORE_ALL_DUPS
+# 秘密情報らしき行を履歴ファイルに残さない
+zshaddhistory() {
+  [[ $1 != *(sk_live_|sk_test_|rk_live_|sk-ant-|sk-proj-|xox[bpa]-|xapp-|AIza|hf_|ghp_|github_pat_|_API_KEY=|_TOKEN=|_SECRET=)* ]]
+}
 
 # --- prompt & shell tools ---
 eval "$(starship init zsh)"
@@ -61,7 +69,8 @@ y() {
 [[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)" 2>/dev/null
 
 # --- greeting (fastfetch logo) ---
-if command -v fastfetch >/dev/null 2>&1; then
+# skip when run as `zsh -i -c ...` (e.g. Homebrew.app), otherwise the logo corrupts command output
+if [[ -z "$ZSH_EXECUTION_STRING" ]] && command -v fastfetch >/dev/null 2>&1; then
   printf '\033[38;5;194m%s\033[0m\n' "$(cat <<'UNCERTAIN'
 ██╗   ██╗███╗   ██╗ ██████╗███████╗██████╗ ████████╗ █████╗ ██╗███╗   ██╗
 ██║   ██║████╗  ██║██╔════╝██╔════╝██╔══██╗╚══██╔══╝██╔══██╗██║████╗  ██║
@@ -83,3 +92,20 @@ fi
 
 # Kiro CLI post block
 [[ -f "$HOME/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "$HOME/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
+
+
+# Kiro CLI post block. Keep at the bottom of this file.
+[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zshrc.post.zsh"
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# omp: herdr 内では画像プロトコルが自動検出されないため Kitty graphics を強制
+[[ -n "$HERDR_ENV" ]] && export PI_FORCE_IMAGE_PROTOCOL=kitty
+
+# Go でインストールしたツール (gopls など)
+case ":$PATH:" in *":$HOME/go/bin:"*) ;; *) export PATH="$HOME/go/bin:$PATH" ;; esac
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/shohei/.local/bin:$PATH"

@@ -1,3 +1,7 @@
+
+# Kiro CLI pre block. Keep at the top of this file.
+[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zprofile.pre.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zprofile.pre.zsh"
+
 # ~/.zprofile — login shell environment (Homebrew-based, post-nix)
 
 # Kiro CLI pre block
@@ -25,3 +29,11 @@ export PATH="$HOME/.local/bin:$HOME/.npm-global/bin:$HOME/.bun/bin:$HOME/.juliau
 
 # Kiro CLI post block
 [[ -f "$HOME/Library/Application Support/kiro-cli/shell/zprofile.post.zsh" ]] && builtin source "$HOME/Library/Application Support/kiro-cli/shell/zprofile.post.zsh"
+
+# >>> Codex installer >>>
+export PATH="/Users/shohei/.local/bin:$PATH"
+# <<< Codex installer <<<
+
+
+# Kiro CLI post block. Keep at the bottom of this file.
+[[ -f "${HOME}/Library/Application Support/kiro-cli/shell/zprofile.post.zsh" ]] && builtin source "${HOME}/Library/Application Support/kiro-cli/shell/zprofile.post.zsh"

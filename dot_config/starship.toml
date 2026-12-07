@@ -1,0 +1,22 @@
+[gcloud]
+disabled = true
+
+[memory_usage]
+disabled = true
+threshold = 0
+symbol = "🧠 "
+format = "[$symbol$ram( | $swap)]($style) "
+style = "bold blue"
+
+[battery]
+disabled = true
+format = "[$symbol$percentage]($style) "
+charging_symbol = "🔌 "
+discharging_symbol = "🔋 "
+full_symbol = "✅ "
+empty_symbol = "🪫 "
+unknown_symbol = "❓ "
+
+[[battery.display]]
+threshold = 100
+style = "bold green"
